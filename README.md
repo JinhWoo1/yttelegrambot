@@ -3,6 +3,15 @@
 Send the bot a YouTube link and choose **Video (MP4)** or **Audio (MP3)**. It
 downloads the file and sends it back to you.
 
+## Windows quick start
+
+1. Download this repository as a ZIP (**Code > Download ZIP**) and extract it.
+2. Double-click `install.bat`. It installs Python, FFmpeg and Deno if they are missing,
+   asks for your [@BotFather](https://t.me/BotFather) token, and starts the bot.
+3. Next time, double-click `start.bat`.
+
+The rest of this page covers manual setup on any system.
+
 ## Requirements
 
 - Python 3.11 or newer
