@@ -1,0 +1,4 @@
+python-telegram-bot>=22.0,<23
+# Not capped: YouTube changes often, and only recent yt-dlp versions keep working.
+yt-dlp[default]>=2026.12.12
+python-dotenv>=1.0,<2

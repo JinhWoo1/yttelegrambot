@@ -1,0 +1,61 @@
+# YouTube Telegram Bot
+
+Send the bot a YouTube link and choose **Video (MP4)** or **Audio (MP3)**. It
+downloads the file and sends it back to you.
+
+## Requirements
+
+- Python 3.11 or newer
+- [FFmpeg](https://ffmpeg.org/), to merge video and convert audio
+- [Deno](https://deno.com/) or [Node.js](https://nodejs.org/) 22 or newer, which yt-dlp needs for YouTube
+
+| System | Install FFmpeg |
+| --- | --- |
+| Ubuntu / Debian | `sudo apt install ffmpeg` |
+| macOS | `brew install ffmpeg` |
+| Windows | `winget install Gyan.FFmpeg` |
+
+## Setup
+
+1. Message [@BotFather](https://t.me/BotFather) on Telegram, send `/newbot`, and
+   copy the token it gives you.
+2. Create a virtual environment and install the dependencies:
+
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+
+3. Copy the example settings file and add your token to `.env`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+## Run
+
+```bash
+python bot.py
+```
+
+Open your bot in Telegram, send `/start`, then send it a link.
+
+## Limits
+
+- Files can be up to 49 MB, because Telegram bots can't upload more than 50 MB. For
+  MP3s that is about 35 minutes. For videos, the bot picks the best quality that fits.
+- Playlists and live streams aren't supported. A video link that includes a playlist
+  downloads only that video.
+- Links are kept in memory, so buttons sent before a restart stop working.
+
+## Troubleshooting
+
+If downloads that used to work start failing, YouTube has probably changed something.
+Update yt-dlp and restart the bot:
+
+```bash
+pip install -U "yt-dlp[default]"
+```
+
+Only download content you have the right to use.

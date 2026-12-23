@@ -1,0 +1,11 @@
+# Secrets
+.env
+
+# Temporary media files
+downloads/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
