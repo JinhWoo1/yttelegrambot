@@ -344,10 +344,17 @@ async def handle_choice(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
             text = str(error)
         elif isinstance(error, DownloadError):
             logger.warning("Download failed for %s: %s", url, error)
-            text = (
-                "❌ I couldn't download this video. It may be private, "
-                "age-restricted, or unavailable."
-            )
+            if "not a bot" in str(error):
+                # YouTube often does this to cloud servers, whatever the video.
+                text = (
+                    "❌ YouTube is blocking the server I run on, so I can't "
+                    "download this right now."
+                )
+            else:
+                text = (
+                    "❌ I couldn't download this video. It may be private, "
+                    "age-restricted, or unavailable."
+                )
         elif isinstance(error, TelegramError):
             logger.exception("Telegram request failed for %s", url)
             text = "❌ I couldn't send the file. Please try again."

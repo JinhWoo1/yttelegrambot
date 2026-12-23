@@ -1,0 +1,4 @@
+# Send only what the image needs. This also keeps .env and its token out.
+*
+!requirements.txt
+!bot.py
