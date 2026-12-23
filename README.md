@@ -25,8 +25,18 @@ example, on [Railway](https://railway.com):
 The bot needs no public address or open port. It updates yt-dlp every time it starts.
 
 YouTube blocks many cloud servers. If the bot replies that YouTube is blocking its
-server, the bot itself is fine, but it needs a different host or a device on a home
-connection.
+server, the bot itself is fine. You can run it on a device on a home connection, or
+try signing in with cookies:
+
+1. Create a spare Google account. Don't use your main one, because YouTube may ban it.
+2. In a private browser window, sign in to YouTube with the spare account, export the
+   cookies in Netscape format (`cookies.txt`), and close the window. The
+   [yt-dlp guide](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies)
+   explains how.
+3. Add the whole file's text as a `YOUTUBE_COOKIES` variable on the host, then deploy.
+   Treat it like a password: it gives access to that account.
+
+Cookies expire, so repeat steps 2 and 3 if the block comes back.
 
 The rest of this page covers manual setup on any system.
 

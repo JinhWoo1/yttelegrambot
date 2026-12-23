@@ -173,6 +173,21 @@ def make_size_guard():
     return hook
 
 
+def write_cookies(folder: Path) -> Path | None:
+    """Save the optional YOUTUBE_COOKIES setting as a file yt-dlp can read.
+
+    yt-dlp rewrites its cookie file, so each download gets its own copy. It is
+    deleted together with the folder.
+    """
+    cookies = os.getenv("YOUTUBE_COOKIES", "").strip()
+    if not cookies:
+        return None
+    path = folder / "cookies.txt"
+    path.touch(mode=0o600)
+    path.write_text(cookies + "\n", encoding="utf-8")
+    return path
+
+
 def build_options(kind: str, folder: Path) -> dict:
     """Build the yt-dlp options for a video or audio download."""
     options = {
@@ -185,6 +200,8 @@ def build_options(kind: str, folder: Path) -> dict:
         # yt-dlp needs a JavaScript runtime for YouTube; it uses whichever exists.
         "js_runtimes": {"deno": {}, "node": {}},
     }
+    if cookie_file := write_cookies(folder):
+        options["cookiefile"] = str(cookie_file)
     if kind == AUDIO:
         options["format"] = "bestaudio/best"
         options["postprocessors"] = [
