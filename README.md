@@ -10,6 +10,24 @@ downloads the file and sends it back to you.
    asks for your [@BotFather](https://t.me/BotFather) token, and starts the bot.
 3. Next time, double-click `start.bat`.
 
+## Run it in the cloud
+
+The `Dockerfile` runs the bot on any host that can run a container all the time. For
+example, on [Railway](https://railway.com):
+
+1. Stop any other copy of the bot. Telegram allows only one per token.
+2. Sign in with GitHub, create a project, choose **Deploy from GitHub repo**, and pick
+   this repository. Railway finds the `Dockerfile` by itself.
+3. In the service's **Variables** tab, add `TELEGRAM_BOT_TOKEN` with your token, then
+   deploy. Never put the token in the repository.
+4. When the logs show `Bot is running`, send the bot a link.
+
+The bot needs no public address or open port. It updates yt-dlp every time it starts.
+
+YouTube blocks many cloud servers. If the bot replies that YouTube is blocking its
+server, the bot itself is fine, but it needs a different host or a device on a home
+connection.
+
 The rest of this page covers manual setup on any system.
 
 ## Requirements
